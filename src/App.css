@@ -1,0 +1,385 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+
+}
+
+.form-layout {
+  display: grid;
+  grid-template-columns: 180px 1fr 180px;
+  gap: 24px;
+  align-items: stretch;
+  min-height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+
+.side-image {
+  min-height: 600px;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.75;
+  pointer-events: none;
+  animation: fadeUp 0.6s ease-out;
+}
+
+.side-image.right {
+  background-image: url("/imagenesMuestra/canada-map.png");
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .form-layout {
+    grid-template-columns: 180px 1fr 180px;
+  }
+
+  .side-image {
+    display: none;
+  }
+  .navbar {
+    flex-direction: column;
+  }
+
+  .navbar button {
+    width: 100%;
+  }
+}
+
+.card {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 32px;
+
+  border: 1px solid rgba(255,255,255,0.18);
+
+  box-shadow:
+    0 25px 50px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+
+.read-the-docs {
+  color: #888;
+}
+
+.navbar {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 18px;
+
+  background: rgba(20, 20, 20, 0.75);
+  backdrop-filter: blur(8px);
+
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.navbar button {
+  flex: 1;
+  padding: 12px 18px;
+
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+
+  color: #cfcfcf;
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.navbar button:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.navbar button.active {
+  transform: translateY(-1px);
+
+  background: linear-gradient(
+    135deg,
+    rgba(25, 118, 210, 0.85),
+    rgba(30, 136, 229, 0.65)
+  );
+
+  color: #ffffff;
+  border: none;
+
+  box-shadow:
+    0 4px 12px rgba(25, 118, 210, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+main {
+  padding: 20px;
+}
+
+
+/*--------------*/
+.perfil-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  background: transparent;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(255,255,255,0.25);
+  box-shadow:
+    0 20px 40px rgba(233, 228, 228, 0.35),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+  animation: fadeUp 0.45s ease both;
+}
+
+
+.card label {
+  color: #e5e7eb;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 24px;
+  position: relative;
+}
+.card h3::after {
+  content: "";
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #60a5fa, #38bdf8);
+  display: block;
+  margin-top: 6px;
+  border-radius: 4px;
+}
+
+/*gridssss*/
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+
+label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 4px;
+  display: block;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.25);
+
+  background: rgba(30, 41, 59, 0.9);
+  color: #f8fafc;
+
+  transition: all 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+
+input:hover,
+select:hover {
+  border-color: #c7d2fe;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96,165,250,0.35);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+
+.navbar {
+  display: flex;
+  gap: 12px;
+  padding: 20px 32px;
+
+  background: rgba(92, 94, 101, 0.85);
+  backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.navbar button {
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: transparent;
+  color: #cbd5f5;
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+}
+
+.navbar button.active {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  color: white;
+  border: none;
+  box-shadow: 0 10px 25px rgba(37,99,235,0.45);
+}
+
+
+.list-box {
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.list-box li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+
+.app-bg {
+  position: relative;
+  min-height: 100vh;
+  padding: 40px 24px;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(56, 189, 248, 0.18),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(37, 99, 235, 0.22),
+      transparent 50%
+    ),
+    linear-gradient(
+      180deg,
+      #020617 0%,
+      #020617 30%,
+      #0f172a 100%
+    );
+}
+
+.grid-3,
+.grid-2,
+.grid-4 {
+  width: 100%;
+  width: 100%;
+  gap: 24px;
+}
+
+.bg-decorations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-img {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.06;
+  filter: blur(1px);
+  animation: fadeUp 1s ease-out;
+}
+
+.bg-img.map-ca {
+  width: 420px;
+  height: 420px;
+  bottom: 60px;
+  left: -140px;
+  background-image: url("/imagenesMuestra/nubes.png");
+}
+
+.bg-img.airplane {
+  width: 320px;
+  height: 320px;
+  top: 40px;
+  left: 15%;
+  transform: translateX(-50%);
+  background-image: url("/imagenesMuestra/castores.png");
+  opacity: 0.15;
+}
+
+.bg-img.workers {
+  width: 360px;
+  height: 360px;
+  top: 45%;
+  left: -120px;
+  background-image: url("/imagenesMuestra/quetzal.png");
+}
+
+.error {
+  color: #f87171;
+  font-size: 0.75rem;
+  margin-top: 4px;
+  display: block;
+}
+
+input.error-input {
+  border-color: #f87171;
+}
+
